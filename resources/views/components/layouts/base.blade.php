@@ -77,8 +77,18 @@
 
     <div class="navbar">
         <h1>Competities</h1>
+<<<<<<< Updated upstream
         <div class="profile">Profiel</div>
     </div>
+=======
+        <div class="profile">Profiel
+            <a href="{{ route('login') }}">Inloggen</a>
+            <a href="{{ route('register') }}">Account aanmaken</a>
+        </div>
+
+    </nav>
+
+>>>>>>> Stashed changes
 
     {{ $slot }}
 </body>
