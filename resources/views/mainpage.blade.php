@@ -14,7 +14,7 @@
             Matches
         </a>
 
-        <a href="/teams" class="card">
+        <a href="/teampage" class="card">
             Teams
         </a>
 

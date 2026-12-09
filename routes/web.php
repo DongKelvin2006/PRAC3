@@ -7,3 +7,6 @@ Route::get('/', function () {
 });
 Route::get('/admin', [LoginController::class, 'index'])
     ->middleware(['auth', 'login']);
+
+    Route::view('/', 'mainpage');
+Route::view('/teams', 'teams');
