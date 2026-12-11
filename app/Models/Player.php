@@ -7,10 +7,17 @@ use Illuminate\Database\Eloquent\Model;
 
 class Player extends Model
 {
-    /** @use HasFactory<\Database\Factories\PlayerFactory> */
     use HasFactory;
 
-    public function teams(){
-        return $this->belongsToMany(User::class);
+    protected $fillable = [
+        'name',
+        'goals',
+        'assists',
+        'team_id'
+    ];
+
+    public function team()
+    {
+        return $this->belongsTo(Team::class);
     }
 }
