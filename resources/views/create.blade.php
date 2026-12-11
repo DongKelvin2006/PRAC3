@@ -1,33 +1,8 @@
-<!DOCTYPE html>
-<html lang="nl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Team Aanmaken</title>
+
+<x-layouts.base>
 
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-
-        body {
-            background-color: #f4f6f9;
-        }
-
-        .navbar {
-            background-color: #003366;
-            color: white;
-            height: 80px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 40px;
-        }
-
-        .container {
+        .container2 {
             width: 600px;
             margin: 50px auto;
             background: white;
@@ -36,7 +11,7 @@
             box-shadow: 0 4px 10px rgba(0,0,0,0.15);
         }
 
-        h1 {
+        .container2 h1 {
             color: #003366;
             margin-bottom: 25px;
         }
@@ -45,7 +20,7 @@
             margin-bottom: 20px;
         }
 
-        label {
+        .form-group label {
             display: block;
             font-weight: bold;
             margin-bottom: 8px;
@@ -99,15 +74,8 @@
             border-radius: 8px;
         }
     </style>
-</head>
-<body>
 
-    <div class="navbar">
-        <h2>Competitie App</h2>
-        <p>Profiel</p>
-    </div>
-
-    <div class="container">
+    <div class="container2">
 
         <a href="/teams" class="back-btn">← Terug</a>
 
@@ -150,5 +118,4 @@
 
     </div>
 
-</body>
-</html>
+</x-layouts.base>
