@@ -1,43 +1,8 @@
-<!DOCTYPE html>
-<html lang="nl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Teams</title>
+
+<x-layouts.base>
 
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-
-        body {
-            background-color: #f4f6f9;
-        }
-
-        .navbar {
-            background-color: #003366;
-            color: white;
-            height: 80px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 40px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
-        }
-
-        .navbar h1 {
-            font-size: 28px;
-        }
-
-        .profile {
-            font-size: 18px;
-            cursor: pointer;
-        }
-
-        .container {
+        .teams-container {
             width: 90%;
             max-width: 1200px;
             margin: 40px auto;
@@ -121,25 +86,19 @@
         .back-btn:hover {
             background-color: #333;
         }
-
     </style>
-</head>
-<body>
 
-    <div class="navbar">
-        <h1>Competities</h1>
-        <div class="profile">Profiel</div>
-    </div>
-
-    <div class="container">
+    <div class="teams-container">
 
         <a href="/" class="back-btn">← Terug naar Home</a>
 
-        <div class="create-team">
-            <a href="/teams/create" class="create-btn">
-                + Team Aanmaken
-            </a>
-        </div>
+        @auth
+            <div class="create-team">
+                <a href="/teams/create" class="create-btn">
+                    + Team Aanmaken
+                </a>
+            </div>
+        @endauth
 
         <div class="table-header">
             <div>Team naam</div>
@@ -173,5 +132,4 @@
 
     </div>
 
-</body>
-</html>
+</x-layouts.base>
