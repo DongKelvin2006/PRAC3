@@ -77,18 +77,27 @@
 
     <div class="navbar">
         <h1>Competities</h1>
-<<<<<<< Updated upstream
-        <div class="profile">Profiel</div>
-    </div>
-=======
-        <div class="profile">Profiel
-            <a href="{{ route('login') }}">Inloggen</a>
-            <a href="{{ route('register') }}">Account aanmaken</a>
-        </div>
 
+        <div class="profile">
+        @guest
+            <a href="{{ route('login') }}">Login</a>
+            <a href="{{ route('register') }}">Register</a>
+        @endguest
+        @auth
+            <span>{{ Auth::user()->name }}</span>
+
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button type="submit">Logout</button>
+            </form>
+        @endauth
+        </div>
+    </div>
     </nav>
 
->>>>>>> Stashed changes
+
+
+
 
     {{ $slot }}
 </body>
