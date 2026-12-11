@@ -79,10 +79,21 @@
         <h1>Competities</h1>
         <div class="profile">
             Profiel
+        @guest
             <a href="{{ route('login') }}">Inloggen</a>
             <a href="{{ route('register') }}">Account aanmaken</a>
+        @endguest
+        @auth
+            <span>{{ Auth::user()->name }}</span>
+
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button type="submit">Logout</button>
+            </form>
+        @endauth
         </div>
     </div>
+    </nav>
 
     {{ $slot }}
 </body>
