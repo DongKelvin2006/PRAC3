@@ -32,4 +32,7 @@ class User extends Authenticatable implements PasskeyUser
             'password' => 'hashed',
         ];
     }
+    public function team(){
+        return $this->hasOne(Team::class);
+    }
 }

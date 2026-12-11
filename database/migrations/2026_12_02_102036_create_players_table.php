@@ -14,8 +14,9 @@ return new class extends Migration
         Schema::create('players', function (Blueprint $table) {
             $table->id();
             $table->string("name");
-            $table->integer("goals");
-            $table->integer("assists");
+            $table->integer("goals")->default(0);
+            $table->integer("assists")->default(0);
+            $table->foreignId('team_id')->constrained()->cascadeOnDelete();
             $table->timestamps();
         });
     }

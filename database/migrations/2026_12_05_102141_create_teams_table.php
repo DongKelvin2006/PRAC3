@@ -14,9 +14,9 @@ return new class extends Migration
         Schema::create('teams', function (Blueprint $table) {
             $table->id();
             $table->string("name");
-            $table->integer("team_points");
+            $table->integer("team_points")->default(0);
             $table->foreignId('player_id')->references('id')->on('players');
-            $table->foreignId('user_id')->references('id')->on('users');
+            $table->foreignId('user_id')->unique()->constrained()->cascadeOnDelete();
             $table->timestamps();
         });
     }
