@@ -10,3 +10,5 @@ Route::get('/admin', [LoginController::class, 'index'])
 
 Route::view('/', 'mainpage');
 Route::view('/teams', 'teams');
+
+Route::view('/teams/create', 'create');
