@@ -1,18 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <style>
-        h1{
-            color: blue;
-        }
-
-    </style>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-<style>
+    <title>Competities</title>
+
+    <style>
         * {
             margin: 0;
             padding: 0;
@@ -22,6 +15,10 @@
         body {
             font-family: Arial, sans-serif;
             background-color: #f4f6f9;
+        }
+
+        h1 {
+            color: blue;
         }
 
         .navbar {
@@ -73,32 +70,30 @@
         }
     </style>
 </head>
+
 <body>
 
     <div class="navbar">
         <h1>Competities</h1>
 
         <div class="profile">
-        @guest
-            <a href="{{ route('login') }}">Login</a>
-            <a href="{{ route('register') }}">Register</a>
-        @endguest
-        @auth
-            <span>{{ Auth::user()->name }}</span>
+            @guest
+                <a href="{{ route('login') }}">Login</a>
+                <a href="{{ route('register') }}">Register</a>
+            @endguest
 
-            <form method="POST" action="{{ route('logout') }}">
-                @csrf
-                <button type="submit">Logout</button>
-            </form>
-        @endauth
+            @auth
+                <span>{{ Auth::user()->name }}</span>
+
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit">Logout</button>
+                </form>
+            @endauth
         </div>
     </div>
-    </nav>
-
-
-
-
 
     {{ $slot }}
+
 </body>
 </html>
