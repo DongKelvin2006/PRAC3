@@ -27,4 +27,5 @@ Route::post('/teams', [TeamController::class, 'store'])
     ->name('teams.store');
 
 Route::post('/teams/{team}/players', [PlayerController::class, 'store'])
-    ->middleware('auth');
+    ->middleware('auth')
+    ->name('teams.players.store');
