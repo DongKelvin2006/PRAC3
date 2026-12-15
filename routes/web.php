@@ -4,6 +4,10 @@ use App\Http\Controllers\PlayerController;
 use App\Http\Controllers\TeamController;
 
 
+use App\Http\Controllers\LoginController;
+use App\Http\Controllers\PlayerController;
+use App\Http\Controllers\TeamController;
+
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -13,9 +17,8 @@ Route::get('/', function () {
 
 
 Route::get('/admin', [LoginController::class, 'index'])
-    ->middleware(['auth', 'login']);
+    ->middleware(['auth', 'admin']);
 
-Route::view('/', 'mainpage');
 Route::view('/teams', 'teams');
 
 Route::get('/teams', [TeamController::class, 'index'])->name('teams.index');

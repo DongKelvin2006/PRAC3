@@ -15,7 +15,8 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
 
 #[Fillable(['name', 'email', 'password', 'points'])]
 #[Hidden(['password', 'remember_token'])]
-class User extends Authenticatable implements PasskeyUser
+
+class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable, PasskeyAuthenticatable, TwoFactorAuthenticatable;
