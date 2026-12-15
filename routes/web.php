@@ -2,12 +2,6 @@
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\PlayerController;
 use App\Http\Controllers\TeamController;
-
-
-use App\Http\Controllers\LoginController;
-use App\Http\Controllers\PlayerController;
-use App\Http\Controllers\TeamController;
-
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
