@@ -10,7 +10,7 @@
 
     <div class="container">
 
-        <a href="/makeuseradmin" class="card">
+        <a href="{{ route('admin.editusers') }}" class="card">
             Make User Admin
         </a>
 
