@@ -1,5 +1,9 @@
 <?php
 
+<<<<<<< Updated upstream
+=======
+use App\Http\Controllers\AdminController;
+>>>>>>> Stashed changes
 use App\Http\Controllers\LoginController;
 
 
@@ -12,16 +16,31 @@ Route::get('/', function () {
     return view('mainpage');
 });
 
+Route::middleware(['auth', 'admin'])->group(function () {
 
+<<<<<<< Updated upstream
 Route::get('/admin', [LoginController::class, 'index'])
     ->middleware(['auth', 'admin']);
+=======
+    Route::get('/admin', [LoginController::class, 'index'])
+        ->name('admin');
 
-Route::view('/teams', 'teams');
+    Route::get('/admin/editusers', [AdminController::class, 'editusers'])
+        ->name('admin.editusers');
+>>>>>>> Stashed changes
 
-Route::get('/teams', [TeamController::class, 'index'])->name('teams.index');
+    Route::put('/admin/users/{user}', [AdminController::class, 'updateUser'])
+        ->name('admin.users.update');
+
+});
+
+Route::get('/teams', [TeamController::class, 'index'])
+    ->name('teams.index');
+
 Route::get('/teams/create', [TeamController::class, 'create'])
     ->middleware('auth')
     ->name('teams.create');
+
 Route::post('/teams', [TeamController::class, 'store'])
     ->middleware('auth')
     ->name('teams.store');
