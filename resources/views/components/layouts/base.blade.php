@@ -176,6 +176,8 @@
 
                 <div class="dropdown">
 
+                    <a href="/">Home</a>
+
                     @if(Auth::user()->admin)
                         <a href="/admin">Admin Dashboard</a>
                     @endif
