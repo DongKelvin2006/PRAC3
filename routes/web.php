@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\TeamController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -8,7 +9,10 @@ Route::get('/', function () {
 Route::get('/admin', [LoginController::class, 'index'])
     ->middleware(['auth', 'login']);
 
-    Route::view('/', 'mainpage');
-Route::view('/teams', 'teams');
-
-Route::view('/teams/create', 'create');
+Route::get('/teams', [TeamController::class, 'index'])->name('teams.index');
+Route::get('/teams/create', [TeamController::class, 'create'])
+    ->middleware('auth')
+    ->name('teams.create');
+Route::post('/teams', [TeamController::class, 'store'])
+    ->middleware('auth')
+    ->name('teams.store');

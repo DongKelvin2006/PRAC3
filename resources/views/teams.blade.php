@@ -1,4 +1,3 @@
-
 <x-layouts.base>
 
     <style>
@@ -105,30 +104,16 @@
             <div>Actie</div>
         </div>
 
-        <div class="team-row">
-            <div class="team-name">NAC Breda</div>
-            <a href="#" class="view-btn">View</a>
-        </div>
-
-        <div class="team-row">
-            <div class="team-name">Ajax</div>
-            <a href="#" class="view-btn">View</a>
-        </div>
-
-        <div class="team-row">
-            <div class="team-name">PSV</div>
-            <a href="#" class="view-btn">View</a>
-        </div>
-
-        <div class="team-row">
-            <div class="team-name">Feyenoord</div>
-            <a href="#" class="view-btn">View</a>
-        </div>
-
-        <div class="team-row">
-            <div class="team-name">AZ</div>
-            <a href="#" class="view-btn">View</a>
-        </div>
+        @forelse ($teams as $team)
+            <div class="team-row">
+                <div class="team-name">{{ $team->name }}</div>
+                <a href="#" class="view-btn">View</a>
+            </div>
+        @empty
+            <div class="team-row">
+                <div class="team-name">Er zijn nog geen teams toegevoegd.</div>
+            </div>
+        @endforelse
 
     </div>
 
