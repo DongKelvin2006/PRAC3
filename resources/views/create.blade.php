@@ -1,5 +1,11 @@
-
 <x-layouts.base>
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Aanmaken</title>
 
     <style>
         .container2 {
@@ -74,14 +80,17 @@
             border-radius: 8px;
         }
     </style>
+</head>
+<body>
+
 
     <div class="container2">
 
-        <a href="/teams" class="back-btn">← Terug</a>
+        <a href="{{ route('teams.index') }}" class="back-btn">← Terug</a>
 
         <h1>Team Aanmaken</h1>
 
-        <form action="/teams" method="POST" enctype="multipart/form-data">
+        <form action="{{ route('teams.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
 
             <div class="form-group">
@@ -93,7 +102,11 @@
                     type="text"
                     name="team_name"
                     placeholder="Voer een teamnaam in"
+                    value="{{ old('team_name') }}"
                     required>
+                @error('team_name')
+                    <div class="required">{{ $message }}</div>
+                @enderror
             </div>
 
             <div class="form-group">
@@ -118,4 +131,6 @@
 
     </div>
 
+</body>
+</html>
 </x-layouts.base>
