@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use Illuminate\Http\RedirectResponse;
 use App\Models\Player;
 use Illuminate\Http\Request;
 
@@ -26,9 +26,19 @@ class PlayerController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(Request $request, int $teamId): RedirectResponse
     {
-        //
+        $request->validate([
+            'name' => 'required',
+        ]);
+
+        $team = \App\Models\Team::findOrFail($teamId);
+
+        $team->players()->create([
+            'name' => $request->name,
+        ]);
+
+        return redirect('/teams');
     }
 
     /**
