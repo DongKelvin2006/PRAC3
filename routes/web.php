@@ -1,9 +1,5 @@
 <?php
-
-<<<<<<< Updated upstream
-=======
 use App\Http\Controllers\AdminController;
->>>>>>> Stashed changes
 use App\Http\Controllers\LoginController;
 
 
@@ -18,16 +14,16 @@ Route::get('/', function () {
 
 Route::middleware(['auth', 'admin'])->group(function () {
 
-<<<<<<< Updated upstream
+
 Route::get('/admin', [LoginController::class, 'index'])
     ->middleware(['auth', 'admin']);
-=======
+
     Route::get('/admin', [LoginController::class, 'index'])
         ->name('admin');
 
     Route::get('/admin/editusers', [AdminController::class, 'editusers'])
         ->name('admin.editusers');
->>>>>>> Stashed changes
+
 
     Route::put('/admin/users/{user}', [AdminController::class, 'updateUser'])
         ->name('admin.users.update');
