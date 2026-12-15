@@ -26,7 +26,7 @@
             Manage matches
         </a>
 
-        <a href="/manageteams" class="card">
+        <a href="{{route('teams.index')}}" class="card">
             Manage Teams
         </a>
 

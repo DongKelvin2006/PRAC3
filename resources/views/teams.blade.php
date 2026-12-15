@@ -107,7 +107,28 @@
         @forelse ($teams as $team)
             <div class="team-row">
                 <div class="team-name">{{ $team->name }}</div>
-                <a href="#" class="view-btn">View</a>
+                <div>
+                    <a href="#" class="view-btn">View</a>
+
+                    <h3>Spelers</h3>
+                    @forelse ($team->players as $player)
+                        <p>{{ $player->name }}</p>
+                    @empty
+                        <p>Nog geen spelers.</p>
+                    @endforelse
+
+                    @auth
+                        <form action="/teams/{{ $team->id }}/players" method="POST">
+                            @csrf
+                            <input type="text" name="name" placeholder="Spelersnaam" required>
+                            <button type="submit">Speler toevoegen</button>
+
+                            @error('name')
+                                <p>{{ $message }}</p>
+                            @enderror
+                        </form>
+                    @endauth
+                </div>
             </div>
         @empty
             <div class="team-row">
