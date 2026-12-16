@@ -42,3 +42,6 @@ Route::post('/teams', [TeamController::class, 'store'])
 Route::post('/teams/{team}/players', [PlayerController::class, 'store'])
     ->middleware('auth')
     ->name('teams.players.store');
+
+Route::get('/topscores', [PlayerController::class, 'index'])
+    ->name('topscores.index');

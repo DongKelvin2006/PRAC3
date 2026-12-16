@@ -11,9 +11,15 @@ class PlayerController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(): \Illuminate\Contracts\View\View
     {
-        //
+        $players = Player::query()
+            ->orderByDesc('goals')
+            ->orderBy('name')
+            ->limit(5)
+            ->get();
+
+        return view('topscores', compact('players'));
     }
 
     /**
